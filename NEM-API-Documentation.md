@@ -36,6 +36,20 @@ GET - /mod
 { "mod": .... }
 ```
 
+Some example error responses are shown below:
+
+Validation error when adding a mod
+```json
+"id": "unprocessable_request",
+"message": "The name field is required",
+```
+
+Mod not found
+```json
+"id": "not_found",
+"message": "Mod not found"
+```
+
 ## Tokens & Rate Limiting
 
 ### Tokens
@@ -69,7 +83,7 @@ If the RateLimit-Remaining reaches zero, subsequent requests will receive a 429 
 
 Parameters:
 
-**version: string** - The minecraft version you are looking for
+- **version: string** - The minecraft version you are looking for
 
 Example:
 `curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" genpage.xyz/mversion/1.7.10`
@@ -84,7 +98,7 @@ Example:
 
 Parameters:
 
-**modid: string** - The modid of the mod you are looking for
+- **modid: string** - The modid of the mod you are looking for
 
 Example:
 `curl genpage.xyz/mod/foobar`
@@ -93,13 +107,13 @@ Example:
 
 Parameters:
 
-**name: string** - Required - The name of the mod
-**modid: string** - Required - The modid of the mod
-**longurl: url** - Required - The link to the mods homepage
-**shorturl: url** - Deprecated
-**license: string**
-**repo: url** - Link to the mods codebase
-**description: string**
+- **name: string** - Required - The name of the mod
+- **modid: string** - Required - The modid of the mod
+- **longurl: url** - Required - The link to the mods homepage
+- **shorturl: url** - Deprecated
+- **license: string**
+- **repo: url** - Link to the mods codebase
+- **description: string**
 
 Example:
 `curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data "name=FooBar&modid=foobar&url=https://github.com" genpage.xyz/mod`
@@ -110,7 +124,7 @@ Example:
 
 Parameters:
 
-**modid: string** - The modid of the mod you are looking to delete
+- **modid: string** - The modid of the mod you are looking to delete
 
 Example:
 `curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="modid=foobar" genpage.xyz/mod`
@@ -119,8 +133,8 @@ Example:
 
 Parameters:
 
-**modid: string** - The modid of the mod you are looking to attach an author to
-**slug: string** - The slug of the author you want to link to the Mod
+- **modid: string** - The modid of the mod you are looking to attach an author to
+- **slug: string** - The slug of the author you want to link to the Mod
 
 Example:
 `curl -X PUT -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="slug=genpage" genpage.xyz/mod/foobar/author`
