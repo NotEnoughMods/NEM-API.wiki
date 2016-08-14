@@ -6,22 +6,22 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
 
 **Table of Contents:**
 
-* Responses & Errors
-* Tokens/Rate limit
+* [Responses & Errors]()
+* [Tokens/Rate limit]()
 * [Minecraft Version](#mcversion)
-  * Get a version
-* Mod
-  * Get a mod
-  * Create a mod
-  * Update a mod
-  * Delete a mod
-* ModVersion
-  * Create a version
-  * Delete a version
-* Author
-  * Get an author
-  * Create an author
-  * Delete an author
+  * [Get a version]()
+* [Mod]()
+  * [Get a mod]()
+  * [Create a mod]()
+  * [Update a mod]()
+  * [Delete a mod]()
+* [ModVersion]()
+  * [Create a version]()
+  * [Delete a version]()
+* [Author]()
+  * [Get an author]()
+  * [Create an author]()
+  * [Delete an author]()
 
 
 ***
@@ -75,11 +75,47 @@ Example:
 
 ## Mod
 
-### Get a mod - http://genpage.xyz/mcversion/{version}
+### Get a mod - http://genpage.xyz/mod/{modid}
 
 Parameters:
 
-**version: string** - The minecraft version you are looking for
+**modid: string** - The modid of the mod you are looking for
 
 Example:
 `curl genpage.xyz/mod/foobar`
+
+### Create a mod - http://genpage.xyz/mod
+
+Parameters:
+
+**name: string** - Required - The name of the mod
+**modid: string** - Required - The modid of the mod
+**longurl: url** - Required - The link to the mods homepage
+**shorturl: url** - Deprecated
+**license: string**
+**repo: url** - Link to the mods codebase
+**description: string**
+
+Example:
+`curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data "name=FooBar&modid=foobar&url=https://github.com" genpage.xyz/mod`
+
+### Delete a mod - http://genpage.xyz/mod
+
+**You must be an admin to do this.**
+
+Parameters:
+
+**modid: string** - The modid of the mod you are looking to delete
+
+Example:
+`curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="modid=foobar" genpage.xyz/mod`
+
+### Link an author - http://genpage.xyz/mod/{slug}/author
+
+Parameters:
+
+**modid: string** - The modid of the mod you are looking to attach an author to
+**slug: string** - The slug of the author you want to link to the Mod
+
+Example:
+`curl -X PUT -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="slug=genpage" genpage.xyz/mod/foobar/author`
