@@ -6,9 +6,9 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
 
 **Table of Contents:**
 
-* [Responses & Errors]()
-* [Tokens/Rate limit]()
-* [Minecraft Version](#mcversion)
+* [Responses & Errors](#response--errors)
+* [Tokens & Rate Limiting](#tokens--rate-limiting)
+* [Minecraft Version](#minecraft-version)
   * [Get a version]()
 * [Mod]()
   * [Get a mod]()
@@ -62,7 +62,9 @@ If the RateLimit-Remaining reaches zero, subsequent requests will receive a 429 
 
 ## Minecraft Version
 
-### Get a version - http://genpage.xyz/mcversion/{version}
+### Retrieve an existing Minecraft Version
+
+`http://genpage.xyz/mcversion/{version}`
 
 Parameters:
 
@@ -75,7 +77,9 @@ Example:
 
 ## Mod
 
-### Get a mod - http://genpage.xyz/mod/{modid}
+### Retrieve an existing Mod
+
+`http://genpage.xyz/mod/{modid}`
 
 Parameters:
 
@@ -84,7 +88,7 @@ Parameters:
 Example:
 `curl genpage.xyz/mod/foobar`
 
-### Create a mod - http://genpage.xyz/mod
+### Create a new Mod
 
 Parameters:
 
@@ -99,7 +103,7 @@ Parameters:
 Example:
 `curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data "name=FooBar&modid=foobar&url=https://github.com" genpage.xyz/mod`
 
-### Delete a mod - http://genpage.xyz/mod
+### Delete an existing Mod
 
 **You must be an admin to do this.**
 
@@ -110,7 +114,7 @@ Parameters:
 Example:
 `curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="modid=foobar" genpage.xyz/mod`
 
-### Link an author - http://genpage.xyz/mod/{slug}/author
+### Link an existing Author to an existing Mod
 
 Parameters:
 
