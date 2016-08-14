@@ -6,7 +6,9 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
 
 **Table of Contents:**
 
-* Minecraft Version
+* Responses & Errors
+* Tokens/Rate limit
+* [Minecraft Version](#mcversion)
   * Get a version
 * Mod
   * Get a mod
@@ -22,10 +24,62 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
   * Delete an author
 
 
+***
+
+## Response & Errors
+
+The API will always return an object based on its name like shown:
+
+GET - /mod
+```json
+{ "mod": .... }
+```
+
+## Tokens & Rate Limiting
+
+### Tokens
+
+The Header used to authentication via token is `X-NEM-Token`
+
+Example:
+`curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e"`
+
+### Rate Limiting
+
+The API has a rate limit in place to prevent abuse and maintain the stability of the API. These rate limits are set to 5 requests per minutes for unauthenticated users. Authenticated users are limited to 60 requests per minute.
+
+The limits are presented to you via headers in the response as the following:
+
+* `X-RateLimit-Limit` - This describes the limit placed on you.
+* `X-RateLimit-Remaining` - This describes how many requests you have left before your limited
+* `X-RateLimit-Reset` - This represents the time when the oldest request will expire. The value is given in Unix epoch time.
+
+As long as the `RateLimit-Remaining` count is above zero, you will be able to make additional requests.
+
+If the RateLimit-Remaining reaches zero, subsequent requests will receive a 429 error code until the request reset has been reached. You can see the format of the response in the examples.
+
+***
+
 ## Minecraft Version
 
-Parameters
-``` version: string
-    The minecraft version you are looking for ```
+### Get a version - http://genpage.xyz/mcversion/{version}
 
-http://genpage.xyz/mcversion/{version}
+Parameters:
+
+**version: string** - The minecraft version you are looking for
+
+Example:
+`curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" genpage.xyz/mversion/1.7.10`
+
+***
+
+## Mod
+
+### Get a mod - http://genpage.xyz/mcversion/{version}
+
+Parameters:
+
+**version: string** - The minecraft version you are looking for
+
+Example:
+`curl genpage.xyz/mod/foobar`
