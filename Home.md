@@ -9,19 +9,20 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
 * [Responses & Errors](#response--errors)
 * [Tokens & Rate Limiting](#tokens--rate-limiting)
 * [Minecraft Version](#minecraft-version)
-  * [Get a version]()
-* [Mod]()
-  * [Get a mod]()
-  * [Create a mod]()
-  * [Update a mod]()
-  * [Delete a mod]()
-* [ModVersion]()
-  * [Create a version]()
-  * [Delete a version]()
-* [Author]()
-  * [Get an author]()
-  * [Create an author]()
-  * [Delete an author]()
+  * [Retrieve an existing Minecraft Version](#retrieve-an-existing-minecraft-version)
+* [Mod](#mod)
+  * [Retrieve an existing Mod](#retrieve-an-existing-mod)
+  * [Create a new Mod](#create-a-new-mod)
+  * ~~[Update a mod]()~~
+  * [Delete an existing Mod](#delete-an-existing-mod)
+  * [Link an existing Author to an existing Mod](#link-an-existing-author-to-an-existing-mod)
+* ~~[ModVersion](#modversion)~~
+  * ~~[Create a version]()~~
+  * ~~[Delete a version]()~~
+* ~~[Author](#author)~~
+  * ~~[Get an author]()~~
+  * ~~[Create an author]()~~
+  * ~~[Delete an author]()~~
 
 
 ***
