@@ -15,7 +15,11 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
   * [Create a new Mod](#create-a-new-mod)
   * ~~[Update a mod]()~~
   * [Delete an existing Mod](#delete-an-existing-mod)
-  * [Link an existing Author to an existing Mod](#link-an-existing-author-to-an-existing-mod)
+  * ~~[Link an existing Author to an existing Mod](#link-an-existing-author-to-an-existing-mod)
+  * [Link an existing Author to an existing Mod](#link-an-existing-tag-to-an-existing-mod)~~
+  * ~~[Aliases](#author)~~
+    * ~~[Create an author]()~~
+    * ~~[Delete an author]()~~
 * ~~[ModVersion](#modversion)~~
   * ~~[Create a version]()~~
   * ~~[Delete a version]()~~
@@ -23,7 +27,9 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
   * ~~[Get an author]()~~
   * ~~[Create an author]()~~
   * ~~[Delete an author]()~~
-
+* ~~[Tags](#tags)~~
+  * ~~[Create a tag]()~~
+  * ~~[Delete a tag]()~~
 
 ***
 
