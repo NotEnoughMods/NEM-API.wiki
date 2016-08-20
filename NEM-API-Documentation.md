@@ -9,24 +9,24 @@ NotEnoughMods is a metadata service that provides vital data on your favorite mi
 * [Responses & Errors](#response--errors)
 * [Tokens & Rate Limiting](#tokens--rate-limiting)
 * [Minecraft Version](#minecraft-version)
-  * [Retrieve an existing Minecraft Version](#retrieve-an-existing-minecraft-version)
+  * [Retrieve a Minecraft Version](#retrieve-a-minecraft-version)
 * [Mod](#mod)
-  * [Retrieve an existing Mod](#retrieve-an-existing-mod)
-  * [Create a new Mod](#create-a-new-mod)
+  * [Retrieve a Mod](#retrieve-a-mod)
+  * [Create a Mod](#create-a-mod)
   * ~~[Update a mod]()~~
-  * [Delete an existing Mod](#delete-an-existing-mod)
-  * ~~[Link an existing Author to an existing Mod](#link-an-existing-author-to-an-existing-mod)~~
-  * ~~[Link an existing Tag to an existing Mod](#link-an-existing-tag-to-an-existing-mod)~~
-  * ~~[Aliases](#author)~~
-    * ~~[Create an author]()~~
-    * ~~[Delete an author]()~~
-* ~~[ModVersion](#modversion)~~
+  * [Delete a Mod](#delete-a-mod)
+  * [Link a Author to a Mod](#link-a-author-to-a-mod)
+  * ~~[Link a Tag to a Mod](#link-a-tag-to-a-mod)~~
+  * ~~[Alias](#alias)~~
+    * ~~[Create an alias]()~~
+    * ~~[Delete an alias]()~~
+* ~~[Version](#modversion)~~
   * ~~[Create a version]()~~
   * ~~[Delete a version]()~~
-* ~~[Author](#author)~~
-  * ~~[Get an author]()~~
-  * ~~[Create an author]()~~
-  * ~~[Delete an author]()~~
+* [Author](#author)
+  * [Get an author](#get-an-author)
+  * [Create an author](#create-an-author)
+  * [Delete an author](#delete-an-author)
 * ~~[Tags](#tags)~~
   * ~~[Create a tag]()~~
   * ~~[Delete a tag]()~~
@@ -83,7 +83,7 @@ If the RateLimit-Remaining reaches zero, subsequent requests will receive a 429 
 
 ## Minecraft Version
 
-### Retrieve an existing Minecraft Version
+### Retrieve a Minecraft Version
 
 `http://genpage.xyz/mcversion/{version}`
 
@@ -98,7 +98,7 @@ Example:
 
 ## Mod
 
-### Retrieve an existing Mod
+### Retrieve a Mod
 
 `http://genpage.xyz/mod/{modid}`
 
@@ -109,7 +109,7 @@ Parameters:
 Example:
 `curl genpage.xyz/mod/foobar`
 
-### Create a new Mod
+### Create a Mod
 
 Parameters:
 
@@ -124,7 +124,7 @@ Parameters:
 Example:
 `curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data "name=FooBar&modid=foobar&url=https://github.com" genpage.xyz/mod`
 
-### Delete an existing Mod
+### Delete a Mod
 
 **You must be an admin to do this.**
 
@@ -133,9 +133,9 @@ Parameters:
 - **modid: string** - The modid of the mod you are looking to delete
 
 Example:
-`curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="modid=foobar" genpage.xyz/mod`
+`curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" genpage.xyz/mod/foorbar`
 
-### Link an existing Author to an existing Mod
+### Link an Author to a Mod
 
 Parameters:
 
@@ -144,3 +144,35 @@ Parameters:
 
 Example:
 `curl -X PUT -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="slug=genpage" genpage.xyz/mod/foobar/author`
+
+## Author
+
+### Get an Author
+
+Parameters:
+
+- **slug: string** - The slug of the author
+
+Example:
+`curl -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" genpage.xyz/author/genpage`
+
+
+### Create an Author
+
+Parameters:
+
+- **name: string** - The name of the author you want to create
+
+Example:
+`curl -X POST -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" --data="name=genpage" genpage.xyz/author`
+
+### Delete an Author
+
+**You must be an admin to do this.**
+
+Parameters:
+
+- **slug: string** - The slug of the author you want to delete
+
+Example:
+`curl -X DELETE -H "X-NEM-Token: 74Fse3zFbzzZH2M8ig0e" genpage.xyz/author/genpage`
