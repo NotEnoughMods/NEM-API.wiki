@@ -1,6 +1,6 @@
 Welcome to the NEM-API documentation and wiki page!
 
-NotEnoughMods is a metadata service that provides vital data on your favorite minecraft mods.. Its main goal is to provide a central place to gather and contribute data about a mod. Another goal is the ability to de-centralize the mod hosting experience.
+NotEnoughMods is a metadata service that provides vital data on your favorite minecraft mods.. Its main goal is to provide a central place to gather and contribute data about a mod. Another goal is the ability to de-centralize the mod hosting experience, allow modders to host from wherever they like.
 
 # Documentation
 
